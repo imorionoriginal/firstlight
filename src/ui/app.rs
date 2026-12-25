@@ -197,7 +197,8 @@ impl App {
 
     fn poll(&mut self) {
         self.presence();
-        self.running = !win::pids_of(deploy::exe_name(false)).is_empty();
+        // Preview pictures do not depend on what happens to be open.
+        self.running = !cfg!(feature = "preview") && !win::pids_of(deploy::exe_name(false)).is_empty();
         self.hour = win::local_hour();
         let state = State::load();
         if state.launches != self.state.launches || state.player.guid != self.state.player.guid || state.verdicts.time != self.state.verdicts.time {
