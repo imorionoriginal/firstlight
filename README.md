@@ -2,7 +2,7 @@
 
 <img src="docs/banner.webp" width="100%" alt="Firstlight: a black cat runs in, sits down and watches the sun rise over violet mountains">
 
-<br><br>
+<br>
 
 [![Total downloads](https://img.shields.io/github/downloads/imorionoriginal/firstlight/total?style=for-the-badge&label=total%20downloads&labelColor=0a090e&color=a57cff)](https://github.com/imorionoriginal/firstlight/releases)
 [![Version](https://img.shields.io/github/v/release/imorionoriginal/firstlight?style=for-the-badge&label=version&labelColor=0a090e&color=6e48b7)](https://github.com/imorionoriginal/firstlight/releases/latest)
@@ -17,7 +17,7 @@
 
 <a href="https://github.com/imorionoriginal/firstlight/releases/latest/download/Firstlight.exe"><img src="docs/button.png" width="340" alt="Download Firstlight for Windows"></a>
 
-<br><br>
+<br>
 
 **Firstlight starts Roblox, the Microsoft Store edition and Roblox Studio.**<br>
 It keeps them up to date, shows which FastFlags really work, and stays out of the way.
@@ -26,7 +26,7 @@ It keeps them up to date, shows which FastFlags really work, and stays out of th
 
 <img src="docs/stats.png" width="100%" alt="2.1 MB in one file, the window opens in 0.14 seconds, 0.1 seconds from click to Roblox, 8 MB of memory while you play">
 
-<br><br>
+<br>
 
 <img src="docs/home.png" width="100%" alt="The home page: choose Roblox, Microsoft Store or Studio, press Play, or go back to a recent game">
 
@@ -54,7 +54,7 @@ Behind the picture:
 
 Since September 2025, Roblox only accepts local FastFlags from [its own allowlist](https://devforum.roblox.com/t/allowlist-for-local-client-configuration-via-fast-flags/3966569). Everything else is ignored without a word on screen.
 
-Firstlight reads the client log after every start and shows the answer next to each flag. One popular list we tried had 280 flags. **Roblox accepted 5 of them.**
+Firstlight reads the client log after every start and shows the answer next to each flag. One list we tried had 280 flags. **Roblox accepted 5 of them.**
 
 <img src="docs/flags.png" width="100%" alt="The flags page: accepted flags have a check mark, refused flags a cross">
 
@@ -160,7 +160,7 @@ cd firstlight
 cargo build --release
 ```
 
-`cargo test` runs the tests. `cargo build --features preview` adds commands that render pages and pictures to files; every picture on this page was made that way or put together from them.
+`cargo test` runs the tests. `cargo build --features preview` adds commands that render pages and pictures to files; the pictures on this page started there.
 
 <details>
 <summary>Variables for testing</summary>
