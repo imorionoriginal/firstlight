@@ -46,7 +46,7 @@ Behind the picture:
 - packages are unpacked while others still load
 - files that did not change are kept
 - packages that another launcher already downloaded are reused
-- small hotfixes wait until you close the game
+- after you close the game, the next version is downloaded ahead of time
 
 <br clear="right">
 
@@ -101,7 +101,7 @@ Your status reads Firstlight, with the game you are in and its picture. Turn it 
 
 - Ryzen 5 5600, 16 GB of memory, Windows 11, December 2026. A Roblox game was running next to most of the measurements.
 - "Click to Roblox" is the time until Firstlight hands over. Roblox's own loading comes after that and is the same with every launcher.
-- The version check is skipped if there was one in the last 30 minutes. You can turn that off.
+- The version check is skipped if there was one in the last 5 minutes. You can turn that off.
 - The two rows with 8 runs used a small stand-in program instead of Roblox, so they show Firstlight alone. The install times are single runs and depend on your connection and disk.
 - Sizes of the others: release files of Corestrap 2.12.0 and Fishstrap 3.3.1, and the installed program of Voidstrap 1.0.4.7, which is discontinued. 1 MB is 1,000,000 bytes.
 

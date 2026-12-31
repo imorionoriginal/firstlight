@@ -10,7 +10,7 @@ use std::time::{Duration, SystemTime};
 use windows::Win32::System::Threading::{ABOVE_NORMAL_PRIORITY_CLASS, HIGH_PRIORITY_CLASS, NORMAL_PRIORITY_CLASS};
 
 /// A confirmed version is trusted this long in turbo mode.
-const TRUST: u64 = 30 * 60;
+const TRUST: u64 = 5 * 60;
 
 #[derive(Clone, Debug, PartialEq)]
 pub struct Request {
@@ -28,7 +28,6 @@ pub struct Outcome {
     pub sent_flags: Vec<String>,
     /// Roblox was already open, so somebody else is already watching it.
     pub already_running: bool,
-    pub update_waiting: bool,
 }
 
 /// Decide what a command-line argument means.
@@ -64,7 +63,6 @@ fn run_managed(req: &Request, set: &Settings, p: &Progress, studio: bool) -> Res
     // Only our own copy matters here. The Store edition or another launcher has its own files.
     let running = have && win::in_use(&deploy::exe_path(&current.guid, studio));
     let mut guid = current.guid.clone();
-    let mut update_waiting = false;
 
     // Files of a running game are never touched, and a recent answer does not need repeating.
     let fresh = have && (running || (set.turbo && now().saturating_sub(current.checked) < TRUST));
@@ -74,10 +72,6 @@ fn run_managed(req: &Request, set: &Settings, p: &Progress, studio: bool) -> Res
         match deploy::latest(studio, patience) {
             Ok(rel) if have && rel.guid == current.guid => {
                 deploy::commit(studio, &rel);
-            }
-            Ok(rel) if have && !deploy::is_installed(&rel.guid, studio) && set.play_first && deploy::is_hotfix(&current.version, &rel.version) => {
-                log(format!("{} is a hotfix, updating after the game", rel.version));
-                update_waiting = true;
             }
             Ok(rel) => {
                 deploy::install(studio, &rel, p)?;
@@ -142,7 +136,7 @@ fn run_managed(req: &Request, set: &Settings, p: &Progress, studio: bool) -> Res
         .map(|m| m.into_iter().map(|(k, _)| k).collect())
         .unwrap_or_default();
     p.set(Stage::Waiting);
-    Ok(Outcome { target: req.target, pid, logs: util::roblox_data().join("logs"), started, sent_flags, already_running: running, update_waiting })
+    Ok(Outcome { target: req.target, pid, logs: util::roblox_data().join("logs"), started, sent_flags, already_running: running })
 }
 
 fn run_store(req: &Request, set: &Settings, p: &Progress) -> Result<Outcome> {
@@ -181,7 +175,7 @@ fn run_store(req: &Request, set: &Settings, p: &Progress) -> Result<Outcome> {
     if pid == 0 {
         pid = before.last().copied().unwrap_or(0);
     }
-    Ok(Outcome { target: Target::Store, pid, logs: util::store_data().join("logs"), started, sent_flags: vec![], already_running: before.contains(&pid), update_waiting: false })
+    Ok(Outcome { target: Target::Store, pid, logs: util::store_data().join("logs"), started, sent_flags: vec![], already_running: before.contains(&pid) })
 }
 
 /// Block until the game shows its window, gives up its process or takes too long.

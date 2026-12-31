@@ -77,15 +77,11 @@ pub fn run(o: Outcome) {
 }
 
 fn after_game(o: &Outcome, set: &Settings) {
-    if o.target != Target::Player || !(set.prefetch || o.update_waiting) {
+    if o.target != Target::Player || !set.prefetch {
         return;
     }
     match deploy::prefetch(false) {
-        // Forget the last check so that the next launch switches over.
-        Ok(true) => {
-            State::update(|s| s.player.checked = 0);
-            log("the next version is ready");
-        }
+        Ok(true) => log("the next version is ready"),
         Ok(false) => {}
         Err(e) => log(format!("could not prepare the next version: {e:#}")),
     }

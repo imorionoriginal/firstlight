@@ -806,12 +806,8 @@ impl App {
         self.end(g);
 
         let g = self.group("Updates", "Downloads run over eight connections, and files that did not change are kept.");
-        if self.switch("Turbo start", "Skip the version check if there was one in the last 30 minutes.", self.set.turbo) {
+        if self.switch("Turbo start", "Skip the version check if there was one in the last 5 minutes.", self.set.turbo) {
             self.set.turbo ^= true;
-            self.set.save();
-        }
-        if self.switch("Play first, update later", "Small hotfixes wait until you close the game.", self.set.play_first) {
-            self.set.play_first ^= true;
             self.set.save();
         }
         if self.switch("Prepare the next version", "Downloaded right after you close the game, never during it.", self.set.prefetch) {

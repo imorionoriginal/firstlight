@@ -573,17 +573,13 @@ pub fn clean_versions() -> u64 {
 pub fn prefetch(studio: bool) -> Result<bool> {
     let rel = latest(studio, Duration::from_secs(10))?;
     let have = State::load().install(studio).clone();
-    if rel.guid == have.guid || is_installed(&rel.guid, studio) {
+    if rel.guid == have.guid {
         return Ok(false);
     }
     install(studio, &rel, &Progress::default())?;
+    // Record it, or clean_versions() removes what was just downloaded.
+    commit(studio, &rel);
     Ok(true)
-}
-
-/// Same Roblox release, different hotfix: safe to play on the older build once more.
-pub fn is_hotfix(a: &str, b: &str) -> bool {
-    let key = |v: &str| v.split('.').take(2).map(str::to_string).collect::<Vec<_>>();
-    key(a).len() == 2 && key(a) == key(b)
 }
 
 pub fn commit(studio: bool, rel: &Release) -> Install {
@@ -614,10 +610,4 @@ mod tests {
         assert!(!valid_guid(""));
     }
 
-    #[test]
-    fn hotfix_rule() {
-        assert!(is_hotfix("0.751.0.7511602", "0.751.0.7511605"));
-        assert!(!is_hotfix("0.751.0.7511602", "0.752.0.7520001"));
-        assert!(!is_hotfix("", ""));
-    }
 }
