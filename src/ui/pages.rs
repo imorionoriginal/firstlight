@@ -333,7 +333,7 @@ impl App {
             ("DFFlagDebugPauseVoxelizer", "True", "Freeze voxel lighting", "Saves CPU time, some games look darker or flatter."),
             ("FFlagDebugSkyGray", "True", "Plain grey sky", "Replaces the skybox with one colour."),
             ("DFFlagDisableDPIScale", "True", "Ignore Windows scaling", "Renders at the real resolution on scaled displays."),
-            ("FFlagHandleAltEnterFullscreenManually", "False", "True fullscreen with Alt+Enter", "Lower input delay than the borderless mode."),
+            ("FFlagHandleAltEnterFullscreenManually", "False", "True fullscreen with Alt+Enter", "Lowest input delay, as long as no program records the whole screen."),
         ] {
             let v = self.flag(key) == Some(on);
             if self.switch(label, about, v) {
@@ -354,8 +354,12 @@ impl App {
             self.set.gpu_high ^= true;
             self.set.save();
         }
-        if self.switch("Turn off fullscreen optimisations", "Can help with frame pacing on older Windows versions.", self.set.no_fso) {
+        if self.switch("Turn off fullscreen optimisations", "The old exclusive mode. Recorders, Alt+Tab and the mouse can fail.", self.set.no_fso) {
             self.set.no_fso ^= true;
+            self.set.save();
+        }
+        if self.switch("Quiet Wi-Fi", "Windows does not search for other networks while you play.", self.set.quiet_wifi) {
+            self.set.quiet_wifi ^= true;
             self.set.save();
         }
         self.end(g);

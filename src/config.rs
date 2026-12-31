@@ -72,6 +72,8 @@ pub struct Settings {
     pub priority: Priority,
     pub gpu_high: bool,
     pub no_fso: bool,
+    /// No search for other Wi-Fi networks while a game runs.
+    pub quiet_wifi: bool,
     pub only_working_flags: bool,
     pub cursor: Cursor,
     pub font: Option<PathBuf>,
@@ -104,6 +106,7 @@ impl Default for Settings {
             priority: Priority::Normal,
             gpu_high: false,
             no_fso: false,
+            quiet_wifi: false,
             only_working_flags: true,
             cursor: Cursor::Default,
             font: None,

@@ -23,6 +23,7 @@ mod unzip;
 mod uri;
 mod util;
 mod watcher;
+mod wifi;
 mod win;
 
 use config::{Settings, Splash, Target};

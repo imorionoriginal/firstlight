@@ -6,6 +6,7 @@ use crate::config::{push_history, Session, Settings, State, Target};
 use crate::discord::{Discord, Presence};
 use crate::launch::Outcome;
 use crate::util::{log, now, wide};
+use crate::wifi::QuietWifi;
 use crate::{deploy, flags, games, uri, win};
 use std::fs::{self, File};
 use std::io::{Read, Seek, SeekFrom};
@@ -117,6 +118,7 @@ fn follow(o: &Outcome, set: &Settings) {
     let since = if o.already_running { SystemTime::UNIX_EPOCH } else { o.started - Duration::from_secs(3) };
     let mut pid = o.pid;
     let mut badge = Badge::default();
+    let mut wifi = QuietWifi::default();
     let exe = deploy::exe_path(&State::load().player.guid, false);
     let alive = |pid: &mut u32| {
         let all = win::pids_of(deploy::exe_name(false));
@@ -133,6 +135,7 @@ fn follow(o: &Outcome, set: &Settings) {
     let mut path = None;
     for _ in 0..120 {
         badge.keep(pid, set);
+        wifi.keep(set.quiet_wifi);
         path = newest_log(&o.logs, since);
         if path.is_some() || STOP.load(SeqCst) || !alive(&mut pid) {
             break;
@@ -183,6 +186,7 @@ fn follow(o: &Outcome, set: &Settings) {
             }
             live.reload();
             badge.keep(pid, &live.set);
+            wifi.keep(live.set.quiet_wifi);
             // Roblox restarts itself now and then and continues in a new file.
             if let Some(newer) = newest_log(&o.logs, since).filter(|n| *n != path) {
                 finish(&current);
